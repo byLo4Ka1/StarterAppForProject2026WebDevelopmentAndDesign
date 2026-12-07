@@ -1,84 +1,84 @@
+
 [
   {
     "id": "1",
-    "name": "Morning Blend Coffee",
-    "category": "Coffee",
-    "description": "Smooth medium roast with notes of chocolate and caramel. 250g whole beans.",
-    "price": 12.5,
-    "image": "/images/products/product-1.svg",
-    "alt": "Placeholder image for Morning Blend Coffee"
+    "name": "Nike Air Max",
+    "category": "Running",
+    "description": "Comfortable running sneakers with excellent cushioning and a modern sporty design.",
+    "price": 139.99,
+    "image": "/images/products/product-1.jpg",
+    "alt": "Nike Air Max running sneakers"
   },
   {
     "id": "2",
-    "name": "Dark Roast Espresso",
-    "category": "Coffee",
-    "description": "Bold and rich, roasted for espresso machines and moka pots. 250g whole beans.",
-    "price": 13.95,
-    "image": "/images/products/product-2.svg",
-    "alt": "Placeholder image for Dark Roast Espresso"
+    "name": "Nike Air Force 1",
+    "category": "Casual",
+    "description": "Classic white sneakers with a timeless design, comfortable fit and durable sole.",
+    "price": 119.99,
+    "image": "/images/products/product-2.jpg",
+    "alt": "Nike Air Force 1 sneakers"
   },
   {
     "id": "3",
-    "name": "Decaf Colombian",
-    "category": "Coffee",
-    "description": "All the flavour, none of the caffeine. Swiss water processed. 250g ground.",
-    "price": 11.0,
-    "image": "/images/products/product-3.svg",
-    "alt": "Placeholder image for Decaf Colombian"
+    "name": "Adidas Ultraboost",
+    "category": "Running",
+    "description": "Lightweight running sneakers designed for comfort, support and everyday performance.",
+    "price": 149.99,
+    "image": "/images/products/product-3.jpg",
+    "alt": "Adidas Ultraboost running sneakers"
   },
   {
     "id": "4",
-    "name": "Ethiopian Single Origin",
-    "category": "Coffee",
-    "description": "Light roast with bright citrus and floral notes. 250g whole beans.",
-    "price": 15.5,
-    "image": "/images/products/product-4.svg",
-    "alt": "Placeholder image for Ethiopian Single Origin"
+    "name": "Adidas Forum",
+    "category": "Casual",
+    "description": "Retro-inspired sneakers combining classic basketball style with everyday comfort.",
+    "price": 99.99,
+    "image": "/images/products/product-4.jpg",
+    "alt": "Adidas Forum sneakers"
   },
   {
     "id": "5",
-    "name": "Ceramic Pour-Over",
-    "category": "Brewing",
-    "description": "Hand-glazed dripper that brews one perfect cup at a time.",
-    "price": 24.0,
-    "image": "/images/products/product-5.svg",
-    "alt": "Placeholder image for Ceramic Pour-Over"
+    "name": "Jordan 1",
+    "category": "Basketball",
+    "description": "Iconic basketball sneakers with a classic high-top design and comfortable construction.",
+    "price": 159.99,
+    "image": "/images/products/product-5.jpg",
+    "alt": "Air Jordan 1 basketball sneakers"
   },
   {
     "id": "6",
-    "name": "Glass Cafetière",
-    "category": "Brewing",
-    "description": "Classic 8-cup French press with a stainless steel filter.",
-    "price": 29.99,
-    "image": "/images/products/product-6.svg",
-    "alt": "Placeholder image for Glass Cafetière"
+    "name": "Jordan 4",
+    "category": "Basketball",
+    "description": "Stylish basketball sneakers with a distinctive design and supportive fit.",
+    "price": 189.99,
+    "image": "/images/products/product-6.jpg",
+    "alt": "Air Jordan 4 basketball sneakers"
   },
   {
     "id": "7",
-    "name": "Hand Coffee Grinder",
-    "category": "Brewing",
-    "description": "Adjustable ceramic burrs for anything from espresso to cold brew.",
-    "price": 39.0,
-    "image": "/images/products/product-7.svg",
-    "alt": "Placeholder image for Hand Coffee Grinder"
+    "name": "New Balance 550",
+    "category": "Lifestyle",
+    "description": "Retro-inspired lifestyle sneakers with a clean design and everyday comfort.",
+    "price": 129.99,
+    "image": "/images/products/product-7.jpg",
+    "alt": "New Balance 550 sneakers"
   },
   {
     "id": "8",
-    "name": "Gooseneck Kettle",
-    "category": "Brewing",
-    "description": "1 litre stovetop kettle with a slim spout for precise pouring.",
-    "price": 34.5,
-    "image": "/images/products/product-8.svg",
-    "alt": "Placeholder image for Gooseneck Kettle"
+    "name": "New Balance 530",
+    "category": "Running",
+    "description": "Comfortable retro running sneakers with a lightweight feel and sporty appearance.",
+    "price": 114.99,
+    "image": "/images/products/product-8.jpg",
+    "alt": "New Balance 530 sneakers"
   },
   {
     "id": "9",
-    "name": "Travel Mug",
-    "category": "Accessories",
-    "description": "Double-walled, leak-proof and keeps coffee hot for 6 hours.",
-    "price": 18.5,
-    "image": "/images/products/product-9.svg",
-    "alt": "Placeholder image for Travel Mug"
+    "name": "Puma RS-X",
+    "category": "Lifestyle",
+    "description": "Modern lifestyle sneakers featuring a bold design and comfortable cushioning.",
+    "price": 109.99,
+    "image": "/images/products/product-9.jpg",
+    "alt": "Puma RS-X sneakers"
   }
-
 ]
