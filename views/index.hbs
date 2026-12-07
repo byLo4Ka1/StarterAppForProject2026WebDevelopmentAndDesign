@@ -1,4 +1,109 @@
-<main>
-    <h1>Home Page</h1>
-    <p>Welcome to the home page of our application!</p>
+
+<main class="home-page">
+
+    <!-- Hero Banner -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="hero-label">WELCOME TO STEP STYLE</p>
+
+            <h1>STEP INTO<br>YOUR STYLE.</h1>
+
+            <p class="hero-description">
+                Discover the latest sneakers from your favourite brands.
+                Find your perfect pair and make every step count.
+            </p>
+
+            <a href="/shop" class="shop-now-btn">
+                SHOP NOW
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="/images/products/product-1.jpg"
+                 alt="Nike Air Max sneakers">
+        </div>
+
+    </section>
+
+
+    <!-- Featured Sneakers -->
+    <section class="featured-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>FEATURED SNEAKERS</h2>
+                <p>Discover our popular sneaker collection.</p>
+            </div>
+
+            <a href="/shop" class="view-all-link">View All →</a>
+        </div>
+
+        <div class="product-grid">
+
+            {{#each featuredProducts}}
+
+                <article class="product-card">
+
+                    <a href="/product/{{id}}">
+                        <img src="{{image}}"
+                             alt="{{alt}}"
+                             class="product-image">
+                    </a>
+
+                    <div class="product-info">
+
+                        <p class="product-category">{{category}}</p>
+
+                        <h2>
+                            <a href="/product/{{id}}">{{name}}</a>
+                        </h2>
+
+                        <p class="product-price">{{euro price}}</p>
+
+                        <button type="button"
+                                class="add-to-cart"
+                                data-add-to-cart="{{id}}">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </article>
+
+            {{/each}}
+
+        </div>
+
+    </section>
+
+
+    <!-- Benefits -->
+    <section class="benefits-section">
+
+        <h2>WHY CHOOSE STEP STYLE?</h2>
+
+        <div class="benefits-grid">
+
+            <div class="benefit-card">
+                <h3>FREE DELIVERY</h3>
+                <p>Free delivery on orders over €100.</p>
+            </div>
+
+            <div class="benefit-card">
+                <h3>QUALITY PRODUCTS</h3>
+                <p>Discover sneakers from popular brands.</p>
+            </div>
+
+            <div class="benefit-card">
+                <h3>EASY SHOPPING</h3>
+                <p>Simple and convenient online shopping.</p>
+            </div>
+
+        </div>
+
+    </section>
+
 </main>

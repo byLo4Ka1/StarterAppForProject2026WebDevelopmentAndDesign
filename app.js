@@ -44,14 +44,19 @@ app.use(express.static('public'));
 // home page or home route
 app.get('/', (req, res) => {
 
-  // set active for navigation
-  state={home:true}
-  // set specifics for <head>
-  head={title: "Home - Week 1"}
-  // pass object to to render in "index"
-  res.render('index', {state, head});
-  // send this to terminal where node app is running
-  console.log('home')
+  const state = { home: true };
+  const head = { title: 'Step Style - Home' };
+
+  // Select the first four products for the homepage
+  const featuredProducts = products.slice(0, 4);
+
+  res.render('index', {
+    state,
+    head,
+    featuredProducts
+  });
+
+  console.log('home');
 
 });
 
