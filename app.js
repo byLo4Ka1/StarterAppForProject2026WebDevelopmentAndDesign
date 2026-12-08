@@ -76,7 +76,7 @@ app.get('/shop', (req, res) => {
   const head = { title: 'Shop' };
   // pass the whole products array to the "shop" view
   // the view loops over it with {{#each products}}
-  res.render('shop', { state, head, products });
+  res.render('shop', { state, head, products,pageCss: 'shop' });
 });
 
 // product detail route - :id is a route parameter
