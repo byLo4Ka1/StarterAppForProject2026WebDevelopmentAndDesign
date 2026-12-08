@@ -102,7 +102,7 @@ app.get('/product/:id', (req, res) => {
 app.get('/cart', (req, res) => {
   const state = { cart: true };
   const head = { title: 'Your cart' };
-  res.render('cart', { state, head });
+  res.render('cart', { state, head,pageCss: 'cart' });
 });
 
 // checkout route - a starting point for your checkout form
