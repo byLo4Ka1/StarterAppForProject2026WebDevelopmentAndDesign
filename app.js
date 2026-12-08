@@ -94,7 +94,7 @@ app.get('/product/:id', (req, res) => {
  // const state = { shop: true };
  const state = {}
   const head = { title: product.name };
-  res.render('product', { state, head, product });
+  res.render('product', { state, head, product,pageCss: 'product' });
 });
 
 // cart route - the page itself is mostly empty;
