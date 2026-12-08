@@ -53,7 +53,8 @@ app.get('/', (req, res) => {
   res.render('index', {
     state,
     head,
-    featuredProducts
+    featuredProducts,
+    pageCss: 'home'
   });
 
   console.log('home');

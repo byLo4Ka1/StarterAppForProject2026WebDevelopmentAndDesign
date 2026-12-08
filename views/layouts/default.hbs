@@ -2,6 +2,9 @@
 <html lang="en">
     <head>
         {{> _head}}
+        {{#if pageCss}}
+        <link rel="stylesheet" href="/css/{{pageCss}}.css">
+        {{/if}}
     </head>
     <body>
         {{> _nav}}
