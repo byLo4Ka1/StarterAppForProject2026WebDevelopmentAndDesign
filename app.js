@@ -4,6 +4,14 @@ require('dotenv').config();
 // load nodemailer
 const nodemailer = require('nodemailer');
 
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
+  }
+});
+
 // load express
 const express = require('express');
 // load handlebars
@@ -47,6 +55,7 @@ app.set('views',  'views');
 
 app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 
 // home page or home route
@@ -167,6 +176,85 @@ app.get('/checkout', (req, res) => {
 // this is not rendered instead it returns data to the browser in JSON format
 app.get('/api/products', (req, res) => {
   res.json(products);
+});
+
+app.post('/place-order', async (req, res) => {
+    try {
+        const { name, email, phone, address, city, eircode, cart } = req.body;
+
+        if (!name || !email || !phone || !address || !city || !eircode) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please complete all fields.'
+            });
+        }
+
+        if (!Array.isArray(cart) || cart.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'Your cart is empty.'
+            });
+        }
+
+        let total = 0;
+        const orderItems = [];
+
+        cart.forEach(item => {
+            const product = products.find(p => p.id === item.id);
+            const quantity = Number(item.qty);
+
+            if (!product || !Number.isInteger(quantity) || quantity <= 0) {
+                throw new Error('Invalid product or quantity.');
+            }
+
+            const itemTotal = product.price * quantity;
+            total += itemTotal;
+
+            orderItems.push(
+                `${product.name} x ${quantity} - €${itemTotal.toFixed(2)}`
+            );
+        });
+
+        const mailOptions = {
+            from: process.env.EMAIL_USER,
+            to: process.env.CONTACT_EMAIL,
+            replyTo: email,
+            subject: 'New Step Style Order',
+            text: `
+NEW ORDER RECEIVED
+
+CUSTOMER DETAILS
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+
+DELIVERY ADDRESS
+Address: ${address}
+City: ${city}
+Eircode: ${eircode}
+
+ORDER ITEMS
+${orderItems.join('\n')}
+
+TOTAL: €${total.toFixed(2)}
+            `
+        };
+
+        await transporter.sendMail(mailOptions);
+
+        res.json({
+            success: true,
+            message: 'Order email sent successfully.'
+        });
+
+    } catch (error) {
+        console.error('Email error:', error);
+
+        res.status(500).json({
+            success: false,
+            message: 'Could not send order email.'
+        });
+    }
 });
 
 

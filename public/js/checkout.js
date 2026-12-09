@@ -71,26 +71,55 @@ renderCheckout();
 const checkoutForm = document.getElementById('checkout-form');
 
 if (checkoutForm) {
-    checkoutForm.addEventListener('submit', (event) => {
-        event.preventDefault();
+    checkoutForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
 
-        // Clear the shopping cart
-        localStorage.removeItem(CART_KEY);
+    const formData = new FormData(checkoutForm);
+    const orderData = Object.fromEntries(formData.entries());
+    orderData.cart = getCheckoutCart();
 
-        // Update the cart counter in the navigation
+    const message = document.getElementById('order-message');
+    const button = checkoutForm.querySelector('button[type="submit"]');
+
+    button.disabled = true;
+    button.textContent = 'Processing...';
+
+    try {
+        const response = await fetch('/place-order', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(orderData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message);
+        }
+
+        localStorage.removeItem(CHECKOUT_CART_KEY);
+
         document.querySelectorAll('[data-cart-count]').forEach((element) => {
             element.textContent = '0';
         });
 
-        // Show a confirmation message
-        document.getElementById('order-message').textContent =
+        message.textContent =
             'Thank you! Your order has been placed successfully.';
 
-        // Update the order summary
         document.getElementById('checkout-items').innerHTML =
             '<p>Your order has been completed.</p>';
 
-        // Disable the form after placing the order
-        checkoutForm.querySelector('button[type="submit"]').disabled = true;
-    });
-}
+        checkoutForm.reset();
+
+    } catch (error) {
+        console.error('Order error:', error);
+
+        message.textContent =
+            'Sorry, your order could not be completed. Please try again.';
+
+        button.disabled = false;
+        button.textContent = 'Place Order';
+    }
+});}
