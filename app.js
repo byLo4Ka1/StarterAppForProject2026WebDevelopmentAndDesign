@@ -157,7 +157,7 @@ app.get('/cart', (req, res) => {
 app.get('/checkout', (req, res) => {
   const state = { cart: true };
   const head = { title: 'Checkout' };
-  res.render('checkout', { state, head });
+  res.render('checkout', { state, head, pageCss: 'checkout' });
 });
 
 
