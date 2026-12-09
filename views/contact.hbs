@@ -1,7 +1,60 @@
-<main>
-    <h1>Contact</h1>
-    <p>This is content on the contact page. 
-        This will be replaced with your own content when you create your contact page.
+<main class="contact-page">
 
+    {{#if sent}}
+        <p class="form-success">Your message was sent successfully!</p>
+    {{/if}}
+
+    {{#if failed}}
+        <p class="form-error">Sorry, something went wrong. Please try again.</p>
+    {{/if}}
+    <section class="contact-header">
+        <h1>Get in Touch</h1>
+        <p>
+            Have a question about our sneakers or your order?
+            We are here to help!
         </p>
+    </section>
+
+    <section class="contact-container">
+
+        <div class="contact-info">
+            <h2>Contact Information</h2>
+            <p>
+                Get in touch with the Step Style team.
+                We will be happy to assist you.
+            </p>
+
+            <div class="contact-detail">
+                <h3>Email</h3>
+                <p>Customer support</p>
+            </div>
+
+            <div class="contact-detail">
+                <h3>Opening Hours</h3>
+                <p>Monday – Friday: 9:00 – 17:00</p>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>Send Us a Message</h2>
+
+            <form action="/contact" method="POST">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+    </section>
+
 </main>

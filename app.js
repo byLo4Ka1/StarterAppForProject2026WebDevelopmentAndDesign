@@ -1,3 +1,9 @@
+// load environment variables
+require('dotenv').config();
+
+// load nodemailer
+const nodemailer = require('nodemailer');
+
 // load express
 const express = require('express');
 // load handlebars
@@ -40,6 +46,8 @@ app.set('views',  'views');
 // where to find static files - css, images, js
 
 app.use(express.static('public'));
+app.use(express.urlencoded({ extended: true }));
+
 
 // home page or home route
 app.get('/', (req, res) => {
@@ -64,11 +72,51 @@ app.get('/', (req, res) => {
 // contact route
 app.get('/contact', (req, res) => {
     state={contact : true}
-    head={title:"Contact - Week 1"}
-    res.render('contact', { state, head});
-    console.log('contact')
+    head={title:"Contact - Step Style"}
+    res.render('contact', {
+       state, 
+       head,
+       pageCss: 'contact',
+       sent: req.query.sent === 'true',
+      failed: req.query.sent === 'false'
+      });
   });
 
+// send contact form message
+app.post('/contact', async (req, res) => {
+    try {
+        const { name, email, subject, message } = req.body;
+
+        const transporter = nodemailer.createTransport({
+            service: 'gmail',
+            auth: {
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS
+            }
+        });
+
+        await transporter.sendMail({
+            from: process.env.EMAIL_USER,
+            to: process.env.CONTACT_EMAIL,
+            replyTo: email,
+            subject: `Step Style Contact: ${subject}`,
+            text: `
+                Name: ${name}
+                Email: ${email}
+                Subject: ${subject}
+
+                Message:
+                ${message}
+            `
+        });
+
+        res.redirect('/contact?sent=true');
+
+    } catch (error) {
+        console.error('Email sending error:', error);
+        res.redirect('/contact?sent=false');
+    }
+});
 
 // shop route - lists every product
 app.get('/shop', (req, res) => {

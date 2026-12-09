@@ -1,6 +1,8 @@
 {
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^5.2.1",
-    "express-handlebars": "^9.0.1"
+    "express-handlebars": "^9.0.1",
+    "nodemailer": "^10.6.6"
   }
 }
