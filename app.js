@@ -139,6 +139,18 @@ app.get('/about', (req, res) => {
     });
 });
 
+// Login and Register route
+app.get('/account', (req, res) => {
+    const state = { account: true };
+    const head = { title: 'Login / Register - Step Style' };
+
+    res.render('account', {
+        state,
+        head,
+        pageCss: 'account'
+    });
+});
+
 
 // shop route - lists every product
 app.get('/shop', (req, res) => {

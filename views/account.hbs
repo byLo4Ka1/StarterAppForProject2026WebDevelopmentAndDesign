@@ -1,0 +1,105 @@
+
+<main class="account-page container py-5">
+    <div class="account-heading text-center mb-5">
+        <p class="account-label">STEP STYLE ACCOUNT</p>
+        <h1>Welcome to Step Style</h1>
+        <p>Sign in or create an account to get started.</p>
+    </div>
+
+    <div class="row justify-content-center g-4">
+
+        <!-- LOGIN FORM -->
+        <div class="col-lg-5 col-md-6">
+            <section class="account-card h-100">
+                <h2>Login</h2>
+                <p class="account-description">Welcome back! Please enter your details.</p>
+
+                <form>
+                    <div class="mb-3">
+                        <label for="login-email" class="form-label">Email Address</label>
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="login-email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="login-password" class="form-label">Password</label>
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="login-password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">
+                        Login
+                    </button>
+                </form>
+            </section>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div class="col-lg-5 col-md-6">
+            <section class="account-card h-100">
+                <h2>Create Account</h2>
+                <p class="account-description">Join Step Style and explore our collection.</p>
+
+                <form>
+                    <div class="mb-3">
+                        <label for="register-name" class="form-label">Full Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="register-name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="register-email" class="form-label">Email Address</label>
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="register-email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="register-password" class="form-label">Password</label>
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="register-password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">
+                        Create Account
+                    </button>
+                </form>
+            </section>
+        </div>
+
+    </div>
+</main>
