@@ -127,6 +127,19 @@ app.post('/contact', async (req, res) => {
     }
 });
 
+// About Us route
+app.get('/about', (req, res) => {
+    const state = { about: true };
+    const head = { title: 'About Us - Step Style' };
+
+    res.render('about', {
+        state,
+        head,
+        pageCss: 'about'
+    });
+});
+
+
 // shop route - lists every product
 app.get('/shop', (req, res) => {
   const state = { shop: true };
