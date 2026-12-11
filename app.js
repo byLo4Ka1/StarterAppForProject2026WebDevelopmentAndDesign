@@ -62,7 +62,9 @@ app.use(express.json());
 app.get('/', (req, res) => {
 
   const state = { home: true };
-  const head = { title: 'Step Style - Home' };
+  const head = { title: 'Step Style - Home',
+    description: 'Discover stylish sneakers at Step Style. Explore Nike, Adidas, Jordan and New Balance footwear.'
+   };
 
   // Select the first four products for the homepage
   const featuredProducts = products.slice(0, 4);
@@ -80,8 +82,8 @@ app.get('/', (req, res) => {
 
 // contact route
 app.get('/contact', (req, res) => {
-    state={contact : true}
-    head={title:"Contact - Step Style"}
+    const state={contact : true}
+    const head={title:"Contact - Step Style", description: 'Get in touch with Step Style. Contact us for questions about our sneakers, orders and customer support.'}
     res.render('contact', {
        state, 
        head,
@@ -130,7 +132,7 @@ app.post('/contact', async (req, res) => {
 // About Us route
 app.get('/about', (req, res) => {
     const state = { about: true };
-    const head = { title: 'About Us - Step Style' };
+    const head = { title: 'About Us - Step Style',  description: 'Learn more about Step Style, our passion for sneakers and our commitment to style, comfort and choice.' };
 
     res.render('about', {
         state,
@@ -142,7 +144,7 @@ app.get('/about', (req, res) => {
 // Login and Register route
 app.get('/account', (req, res) => {
     const state = { account: true };
-    const head = { title: 'Login / Register - Step Style' };
+    const head = { title: 'Login / Register - Step Style',  description: 'Access your Step Style account or create a new account to explore our sneaker collection.'};
 
     res.render('account', {
         state,
@@ -155,7 +157,7 @@ app.get('/account', (req, res) => {
 // shop route - lists every product
 app.get('/shop', (req, res) => {
   const state = { shop: true };
-  const head = { title: 'Shop' };
+  const head = { title: 'Shop', description: 'Browse the Step Style sneaker collection. Discover Nike, Adidas, Jordan and New Balance sneakers.' };
   // pass the whole products array to the "shop" view
   // the view loops over it with {{#each products}}
   res.render('shop', { state, head, products,pageCss: 'shop' });
@@ -169,13 +171,13 @@ app.get('/product/:id', (req, res) => {
 
   // no match - send a 404 page instead
   if (!product) {
-    const head = { title: 'Product not found' };
+    const head = { title: 'Product not found', description: 'The requested product could not be found at Step Style.' };
     return res.status(404).render('404', { head });
   }
 
  // const state = { shop: true };
  const state = {}
-  const head = { title: product.name };
+  const head = { title: `${product.name} - Step Style`, description: `Discover ${product.name} at Step Style. ${product.description}` };
   res.render('product', { state, head, product,pageCss: 'product' });
 });
 
@@ -183,14 +185,14 @@ app.get('/product/:id', (req, res) => {
 // public/js/cart.js fills it in from localStorage in the browser
 app.get('/cart', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Your cart' };
+  const head = { title: 'Your cart', description: 'View your shopping cart at Step Style. Review your selected sneakers and proceed to checkout.' };
   res.render('cart', { state, head,pageCss: 'cart' });
 });
 
 // checkout route - a starting point for your checkout form
 app.get('/checkout', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Checkout' };
+  const head = { title: 'Checkout', description: 'Complete your order at Step Style. Review your sneaker purchase and enter your delivery details to place your order.' };
   res.render('checkout', { state, head, pageCss: 'checkout' });
 });
 
