@@ -1,8 +1,18 @@
 <main class="product-page">
 
   <article class="product-container">
-    <img src="{{product.image}}" alt="{{product.alt}}" class="product-detail-image">
-    
+    <picture>
+            <source
+                srcset="/images/products/responsive/product-{{product.id}}-400.jpg 400w,
+                        /images/products/responsive/product-{{product.id}}-800.jpg 800w"
+                sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 50vw"
+            >
+            <img
+                src="{{product.image}}"
+                alt="{{product.alt}}"
+                class="product-detail-image"
+            >
+    </picture>
     <div class="product-details">
       
         <h1>{{product.name}}</h1>
@@ -12,8 +22,6 @@
         <button type="button" data-add-to-cart="{{product.id}}">Add to cart</button>
     
     </div>
-  </article>
-</main>
     <p data-cart-message aria-live="polite"></p>
   </article>
 </main>

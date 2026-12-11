@@ -14,7 +14,15 @@
             <article class="product-card">
 
                 <a href="/product/{{id}}">
-                    <img src="{{image}}" alt="{{alt}}" class="product-image">
+                    <img
+                        src="/images/products/product-{{id}}.jpg"
+                        srcset="/images/products/responsive/product-{{id}}-400.jpg 400w,
+                                /images/products/responsive/product-{{id}}-800.jpg 800w"
+                        sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 30vw"
+                        alt="{{alt}}"
+                        class="product-image"
+                        loading="lazy"
+                    >
                 </a>
 
                 <div class="product-info">
