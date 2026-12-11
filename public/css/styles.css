@@ -96,7 +96,7 @@ nav ul li a.active {
 }
 
 .product-category {
-    color: #888888;
+    color: #666666;
     font-size: 13px;
     text-transform: uppercase;
 }
@@ -129,7 +129,7 @@ nav ul li a.active {
     border: none;
     border-radius: 5px;
     background-color: var(--primary-color);
-    color: white;
+    color: #202020;
     font-size: 15px;
     cursor: pointer;
 }
@@ -228,7 +228,7 @@ nav ul li a.active {
 .nav-links a:hover,
 .nav-links a.active {
     background-color: #ff7900;
-    color: white;
+    color: #202020;
 }
 
 .cart-link {
@@ -264,6 +264,34 @@ nav ul li a.active {
     .nav-links li a,
     .nav-links li a.active {
         padding: 9px 10px;
+        font-size: 14px;
+    }
+}
+
+
+/* TABLET NAVIGATION */
+
+@media (min-width: 701px) and (max-width: 900px) {
+
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px 15px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav-links li a,
+    .nav-links li a.active {
+        padding: 10px 12px;
         font-size: 14px;
     }
 }

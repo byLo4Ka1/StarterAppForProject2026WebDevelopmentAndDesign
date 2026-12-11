@@ -11,7 +11,7 @@
 }
 
 .account-label {
-    color: var(--primary-color);
+    color: #202020;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -44,7 +44,7 @@
 }
 
 .account-description {
-    color: #777;
+    color: #737373;
     margin-bottom: 28px;
     line-height: 1.6;
 }
@@ -70,7 +70,7 @@
     min-height: 48px;
     background: var(--primary-color);
     border-color: var(--primary-color);
-    color: white;
+    color: #202020;
     font-weight: 700;
     border-radius: 8px;
 }

@@ -23,12 +23,12 @@
 }
 
 .section-heading p {
-    color: #777;
+    color: #737373;;
     margin: 0;
 }
 
 .view-all-link {
-    color: #ff7900;
+    color: #202020;
     text-decoration: none;
     font-weight: bold;
 }
@@ -63,7 +63,7 @@
 }
 
 .benefit-card p {
-    color: #777;
+    color: #666666;
     font-size: 14px;
 }
 
@@ -131,7 +131,7 @@
 .shop-now-btn {
     display: inline-block;
     background-color: #ff7900;
-    color: white;
+    color: #202020;
     text-decoration: none;
     padding: 14px 28px;
     border-radius: 5px;
@@ -182,4 +182,26 @@
         min-height: 280px;
     }
 
+}
+
+
+@media (min-width: 701px) and (max-width: 900px) {
+
+    .hero {
+        grid-template-columns: 1.1fr 0.9fr;
+        min-height: 360px;
+    }
+
+    .hero-content {
+        padding: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-image,
+    .hero-image img {
+        min-height: 360px;
+    }
 }

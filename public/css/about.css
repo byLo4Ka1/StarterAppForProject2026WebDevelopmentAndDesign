@@ -13,7 +13,7 @@
 }
 
 .about-label {
-    color: var(--primary-color);
+    color: #202020;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -44,7 +44,7 @@
 .about-page .btn-warning {
     background-color: var(--primary-color);
     border-color: var(--primary-color);
-    color: white;
+    color: #202020;
     font-weight: 700;
     padding: 12px 25px;
     border-radius: 8px;
@@ -107,7 +107,7 @@
 .about-benefits .card h3 {
     font-size: 22px;
     font-weight: 700;
-    color: var(--primary-color);
+    color: #202020;
     margin-bottom: 15px;
 }
 
