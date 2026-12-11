@@ -3,7 +3,7 @@
     <head>
         {{> _head}}
         {{#if pageCss}}
-        <link rel="stylesheet" href="/css/{{pageCss}}.css">
+        <link rel="stylesheet" href="/css/{{pageCss}}.min.css">
         {{/if}}
     </head>
     <body>
@@ -11,6 +11,6 @@
         {{{body}}}
         {{> _footer}}
         {{!-- loaded on every page so the cart count in the nav is always up to date --}}
-        <script src="/js/cart.js"></script>
+        <script src="/js/cart.min.js"></script>
     </body>
 </html>
